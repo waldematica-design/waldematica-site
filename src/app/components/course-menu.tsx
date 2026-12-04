@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import styles from "./course-menu.module.css";
 
 type Mode = "desktop" | "mobile";
@@ -38,8 +41,24 @@ const groups: { title: string; courses: CourseLink[] }[] = [
 ];
 
 export default function CourseMenu({ mode }: { mode: Mode }) {
+  const menuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeOnOutsidePointer(event: PointerEvent) {
+      const menu = menuRef.current;
+      if (menu?.open && !event.composedPath().includes(menu)) {
+        menu.open = false;
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer, true);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer, true);
+    };
+  }, []);
+
   return (
-    <details className={`${styles.menu} ${mode === "desktop" ? styles.desktop : styles.mobile}`}>
+    <details ref={menuRef} className={`${styles.menu} ${mode === "desktop" ? styles.desktop : styles.mobile}`}>
       <summary className={styles.trigger}>
         Cursos
         <svg
