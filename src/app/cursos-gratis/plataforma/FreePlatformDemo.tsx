@@ -104,7 +104,7 @@ export default function FreePlatformDemo() {
         <div className={styles.mainInner}>
           <div className={styles.previewStrip}>
             <span>VISITA GRATUITA À WALDEMÁTICA IA</span>
-            <p>Você está conhecendo a plataforma, sem criar uma conta ou contratar uma assinatura.</p>
+            <p>Conheça a plataforma gratuitamente, sem precisar contratar uma assinatura da Waldemática IA.</p>
             <Link href="/extensivo">Conhecer planos <span aria-hidden="true">↗</span></Link>
           </div>
 
@@ -186,11 +186,11 @@ export default function FreePlatformDemo() {
             />
           )}
 
-          {section === "desempenho" && <LockedScreen eyebrow="ACOMPANHAMENTO PERSONALIZADO" title="Desempenho" description="O aluno assinante acompanha resultados de avaliações, habilidades dominadas e pontos que precisam de revisão. Como esta é uma visita sem conta, não exibimos notas nem progresso fictícios." onExplore={() => setLockedFeature("Painel de desempenho e avaliações")} />}
+          {section === "desempenho" && <LockedScreen eyebrow="ACOMPANHAMENTO PERSONALIZADO" title="Desempenho" description="O aluno assinante acompanha resultados de avaliações, habilidades dominadas e pontos que precisam de revisão. Na demonstração gratuita, não exibimos notas nem registramos desempenho permanente." onExplore={() => setLockedFeature("Painel de desempenho e avaliações")} />}
           {section === "tutor" && <LockedScreen eyebrow="INTELIGÊNCIA ARTIFICIAL PARA APRENDER" title="Tutor IA" description="Na plataforma completa, o Tutor IA ajuda com dúvidas, questões e conteúdos do curso. Esta prévia não faz chamadas de IA nem consome créditos ou dados de aluno." onExplore={() => setLockedFeature("Tutor IA personalizado")} />}
           {section === "suporte" && <LockedScreen eyebrow="ACOMPANHAMENTO AO LONGO DA PREPARAÇÃO" title="Suporte" description="A área reservada centraliza os recursos e orientações de atendimento aos alunos. Você pode conhecer os planos ou entrar em contato pelos canais públicos do site." onExplore={() => setLockedFeature("Área de suporte ao aluno")} />}
 
-          <footer className={styles.footer}><span>Waldemática IA · Demonstração sem cadastro na plataforma</span><div><Link href="/cursos-gratis">Cursos Grátis</Link><Link href="/extensivo">Planos</Link><Link href="/politica-de-privacidade">Privacidade</Link></div></footer>
+          <footer className={styles.footer}><span>Waldemática IA · Demonstração gratuita</span><div><Link href="https://blog.waldematica.com.br/conta/">Minha conta</Link><Link href="/cursos-gratis">Cursos Grátis</Link><Link href="/extensivo">Planos</Link><Link href="/politica-de-privacidade">Privacidade</Link></div></footer>
         </div>
       </main>
 

@@ -3,7 +3,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Geist } from "next/font/google";
 import FreePlatformDemo from "./FreePlatformDemo";
+import FreeCourseAccessEvent from "./FreeCourseAccessEvent";
 import { FREE_COURSE_COOKIE, hasValidFreeCourseAccess } from "../free-course-access";
+import { getConfirmedFreeCourseUser } from "../../../lib/free-course-auth";
 import "./demo-global.css";
 
 const geistSans = Geist({
@@ -24,13 +26,16 @@ export const metadata: Metadata = {
 export default async function FreePlatformPage() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(FREE_COURSE_COOKIE)?.value;
+  const user = await getConfirmedFreeCourseUser();
 
-  if (!hasValidFreeCourseAccess(accessToken)) {
+  // Os cookies antigos continuam válidos apenas até o vencimento original.
+  if (!user && !hasValidFreeCourseAccess(accessToken)) {
     redirect("/cursos-gratis/?cadastro=necessario#aulas");
   }
 
   return (
     <div className={geistSans.className}>
+      {user && <FreeCourseAccessEvent userId={user.id} />}
       <FreePlatformDemo />
     </div>
   );

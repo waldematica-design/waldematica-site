@@ -1,17 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  createFreeCourseAccessToken,
-  FREE_COURSE_COOKIE,
-  FREE_COURSE_MAX_AGE_SECONDS,
-  hasValidFreeCourseAccess,
-} from "../../../cursos-gratis/free-course-access";
+import { FREE_COURSE_COOKIE, hasValidFreeCourseAccess } from "../../../cursos-gratis/free-course-access";
+import { getConfirmedFreeCourseUser } from "../../../../lib/free-course-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type LeadRequest = {
-  name?: unknown;
-  email?: unknown;
   whatsapp?: unknown;
   emailMarketingConsent?: unknown;
   whatsappMarketingConsent?: unknown;
@@ -26,56 +20,37 @@ function cleanString(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-function isAllowedOrigin(origin: string | null) {
-  if (!origin) return true;
-
-  try {
-    const url = new URL(origin);
-    const host = url.hostname.toLowerCase();
-    return (
-      host === "waldematica.com.br" ||
-      host === "www.waldematica.com.br" ||
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host.endsWith(".vercel.app")
-    );
-  } catch {
-    return false;
-  }
+function json(data: object, status = 200) {
+  return NextResponse.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
-function validEmail(email: string) {
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email);
-}
-
-// A interface de cadastro pergunta ao servidor se este navegador já foi liberado.
-// Um valor no localStorage nunca é tratado como prova de cadastro.
+// Aceita a sessão unificada e os cookies antigos ainda não vencidos.
 export async function GET(request: NextRequest) {
-  return NextResponse.json(
-    { accessGranted: hasValidFreeCourseAccess(request.cookies.get(FREE_COURSE_COOKIE)?.value) },
-    { headers: { "Cache-Control": "private, no-store" } },
-  );
+  const user = await getConfirmedFreeCourseUser();
+  const legacy = hasValidFreeCourseAccess(request.cookies.get(FREE_COURSE_COOKIE)?.value);
+  return json({ accessGranted: Boolean(user) || legacy, accountConnected: Boolean(user) });
 }
 
+// Registra o interesse e os consentimentos opcionais do titular autenticado.
+// Não cria novas credenciais de demonstração e não aceita e-mail do navegador.
 export async function POST(request: NextRequest) {
-  if (!isAllowedOrigin(request.headers.get("origin"))) {
-    return NextResponse.json({ ok: false }, { status: 403 });
-  }
+  if (request.headers.get("origin") !== request.nextUrl.origin) return json({ ok: false }, 403);
+  const user = await getConfirmedFreeCourseUser();
+  if (!user?.email) return json({ ok: false }, 401);
 
   let body: LeadRequest;
   try {
-    body = (await request.json()) as LeadRequest;
+    const input: unknown = await request.json();
+    if (!input || typeof input !== "object" || Array.isArray(input)) return json({ ok: false }, 400);
+    body = input as LeadRequest;
   } catch {
-    return NextResponse.json({ ok: false }, { status: 400 });
+    return json({ ok: false }, 400);
   }
+  if (cleanString(body.website, 120)) return json({ ok: false }, 400);
 
-  // Honeypot: não emitir credencial de acesso para cadastros automatizados.
-  if (cleanString(body.website, 120)) {
-    return NextResponse.json({ ok: true, accessGranted: false });
-  }
-
-  const name = cleanString(body.name, 80);
-  const email = cleanString(body.email, 254).toLowerCase();
+  const email = user.email.trim().toLowerCase();
+  const displayName = cleanString(user.user_metadata?.display_name, 80) || email.split("@")[0].slice(0, 80);
+  const name = displayName.length >= 2 ? displayName : "Aluno";
   const whatsapp = cleanString(body.whatsapp, 30);
   const pagePath = cleanString(body.pagePath, 240) || "/cursos-gratis/";
   const utmSource = cleanString(body.utmSource, 120);
@@ -84,19 +59,9 @@ export async function POST(request: NextRequest) {
   const emailMarketingConsent = body.emailMarketingConsent === true;
   const whatsappMarketingConsent = Boolean(whatsapp) && body.whatsappMarketingConsent === true;
 
-  if (name.length < 2 || !validEmail(email)) {
-    return NextResponse.json({ ok: false }, { status: 400 });
-  }
-
-  const supabaseUrl = (
-    process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""
-  ).replace(/\/$/, "");
+  const supabaseUrl = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
   const supabaseSecret = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
-
-  if (!supabaseUrl || !supabaseSecret) {
-    console.error("Lead capture is missing Supabase server environment variables.");
-    return NextResponse.json({ ok: false }, { status: 503 });
-  }
+  if (!supabaseUrl || !supabaseSecret) return json({ ok: false }, 503);
 
   try {
     const supabaseResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/capture_lead`, {
@@ -118,44 +83,17 @@ export async function POST(request: NextRequest) {
         p_utm_source: utmSource || null,
         p_utm_medium: utmMedium || null,
         p_utm_campaign: utmCampaign || null,
-        p_metadata: {
-          product: "cursos-gratis",
-          modules: 3,
-          videos: 23,
-        },
+        p_metadata: { product: "cursos-gratis", modules: 3, videos: 23, account: "waldematica" },
       }),
       cache: "no-store",
     });
-
     if (!supabaseResponse.ok) {
-      const detail = await supabaseResponse.text();
-      console.error("Supabase lead capture failed:", supabaseResponse.status, detail);
-      return NextResponse.json({ ok: false }, { status: 503 });
+      console.error("Free course contact registration failed:", supabaseResponse.status);
+      return json({ ok: false }, 503);
     }
-
-    // O acesso só é emitido depois da confirmação do registro do lead.
-    const token = createFreeCourseAccessToken();
-    if (!token) {
-      console.error("Free course access could not be signed: no server secret configured.");
-      return NextResponse.json({ ok: false }, { status: 503 });
-    }
-
-    const response = NextResponse.json(
-      { ok: true, accessGranted: true },
-      { headers: { "Cache-Control": "private, no-store" } },
-    );
-    response.cookies.set({
-      name: FREE_COURSE_COOKIE,
-      value: token,
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: FREE_COURSE_MAX_AGE_SECONDS,
-    });
-    return response;
-  } catch (error) {
-    console.error("Lead capture request failed:", error);
-    return NextResponse.json({ ok: false }, { status: 503 });
+    return json({ ok: true, accessGranted: true });
+  } catch {
+    console.error("Free course contact registration failed.");
+    return json({ ok: false }, 503);
   }
 }
