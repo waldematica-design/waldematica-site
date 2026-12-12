@@ -4,6 +4,7 @@ import Link from "next/link";
 import CourseAdvisor from "./components/course-advisor";
 import PageMotion from "./components/page-motion";
 import SiteHeader from "./components/site-header";
+import { portal } from "./components/portal-links";
 import CommercialHero from "./components/commercial-hero";
 import CommercialCatalog from "./components/commercial-catalog";
 import PlatformTour from "./components/platform-tour";
@@ -113,12 +114,9 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#020817] text-white">
       <PageMotion />
-      <SiteHeader
-        ctaLabel="Comece gratuitamente"
-        ctaHref="/cursos-gratis/"
-      />
+      <SiteHeader ctaLabel="Criar conta grátis" ctaHref={portal.cadastro} />
 
-      {/* HERO COMERCIAL V1 */}
+      {/* WALDEMÁTICA 2027 */}
       <CommercialHero />
 
       {/* ORIENTADOR IA */}

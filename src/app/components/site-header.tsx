@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./site-header.module.css";
 import CourseMenu from "./course-menu";
+import { portal } from "./portal-links";
 
 type SiteHeaderProps = {
   ctaLabel: string;
@@ -9,29 +10,62 @@ type SiteHeaderProps = {
   variant?: "blue" | "wine";
 };
 
-const BLOG_URL = "https://blog.waldematica.com.br";
-const BLOG_SIGNUP_URL = "https://blog.waldematica.com.br/criar-conta/";
-const IA_URL = "https://ia.waldematica.com.br";
+const destinations = [
+  { label: "Enuncia", href: portal.enuncia },
+  { label: "Ferramentas", href: portal.ferramentas },
+  { label: "Jogos", href: portal.jogos },
+  { label: "Blog", href: portal.blog },
+  { label: "Waldemática IA", href: portal.ia },
+];
+
+function Navigation({ mode }: { mode: "desktop" | "mobile" }) {
+  return (
+    <>
+      <CourseMenu mode={mode} />
+      {destinations.map(({ label, href }) => (
+        <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+          {label}
+        </a>
+      ))}
+    </>
+  );
+}
+
+function Actions({ ctaLabel, ctaHref, mobile = false }: SiteHeaderProps & { mobile?: boolean }) {
+  const className = mobile ? styles.mobileProductCta : styles.productCta;
+  return (
+    <>
+      <a
+        href={portal.entrar}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={mobile ? styles.mobileLogin : styles.login}
+        aria-label="Entrar na Conta Waldemática"
+      >
+        Entrar
+      </a>
+      {/^https?:\/\//.test(ctaHref) ? (
+        <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={className}>
+          {ctaLabel}
+        </a>
+      ) : (
+        <Link href={ctaHref} className={className}>
+          {ctaLabel}
+        </Link>
+      )}
+    </>
+  );
+}
 
 export default function SiteHeader({
   ctaLabel,
   ctaHref,
   variant = "blue",
 }: SiteHeaderProps) {
-  const ctaExternal = /^https?:\/\//.test(ctaHref);
-
   return (
-    <header
-      className={`${styles.header} ${
-        variant === "wine" ? styles.wine : styles.blue
-      }`}
-    >
+    <header className={`${styles.header} ${styles[variant]}`}>
       <div className={styles.inner}>
-        <Link
-          href="/"
-          className={styles.brand}
-          aria-label="Waldemática - Início"
-        >
+        <Link href="/" className={styles.brand} aria-label="Waldemática - Início">
           <Image
             src="/logo-waldematica.png"
             alt="Waldemática"
@@ -40,7 +74,6 @@ export default function SiteHeader({
             loading="eager"
             className={styles.logo}
           />
-
           <div className={styles.brandText}>
             <strong>Waldemática</strong>
             <span>Matemática Inteligente</span>
@@ -49,107 +82,25 @@ export default function SiteHeader({
 
         <nav className={styles.desktopNav} aria-label="Navegação principal">
           <div className={styles.navPill}>
-            <CourseMenu mode="desktop" />
-            <Link href="/cursos-gratis">Conteúdos Gratuitos</Link>
-
-            <a
-              href={IA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Waldemática IA
-            </a>
-
-            <a
-              href={BLOG_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Blog
-            </a>
+            <Navigation mode="desktop" />
           </div>
         </nav>
 
         <div className={styles.actions}>
-          <a
-            href={BLOG_SIGNUP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.blogLead}
-          >
-            Participe do Blog
-          </a>
-
-          {ctaExternal ? (
-            <a
-              href={ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.productCta}
-            >
-              {ctaLabel}
-            </a>
-          ) : (
-            <Link href={ctaHref} className={styles.productCta}>
-              {ctaLabel}
-            </Link>
-          )}
-
+          <Actions ctaLabel={ctaLabel} ctaHref={ctaHref} />
           <details className={styles.mobileMenu}>
-            <summary aria-label="Abrir menu">
+            <summary aria-label="Menu principal">
               <span className={styles.menuIcon} aria-hidden="true">
                 <i />
                 <i />
                 <i />
               </span>
             </summary>
-
-            <div className={styles.mobilePanel}>
-              <CourseMenu mode="mobile" />
-              <Link href="/cursos-gratis">Conteúdos Gratuitos</Link>
-
-              <a
-                href={IA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Waldemática IA
-              </a>
-
-              <a
-                href={BLOG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Blog
-              </a>
-
+            <nav className={styles.mobilePanel} aria-label="Navegação principal">
+              <Navigation mode="mobile" />
               <div className={styles.mobileDivider} />
-
-              <a
-                href={BLOG_SIGNUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.mobileBlogLead}
-              >
-                Participe do Blog
-              </a>
-
-              {ctaExternal ? (
-                <a
-                  href={ctaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.mobileProductCta}
-                >
-                  {ctaLabel}
-                </a>
-              ) : (
-                <Link href={ctaHref} className={styles.mobileProductCta}>
-                  {ctaLabel}
-                </Link>
-              )}
-            </div>
+              <Actions ctaLabel={ctaLabel} ctaHref={ctaHref} mobile />
+            </nav>
           </details>
         </div>
       </div>

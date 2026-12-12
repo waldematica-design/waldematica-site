@@ -38,10 +38,25 @@ const groups: { title: string; courses: CourseLink[] }[] = [
       { label: "PROFMAT Completo", href: "/#plano-profmat_completo", detail: "9 meses · Conteúdo ampliado" },
     ],
   },
+  {
+    title: "Outras preparações",
+    courses: [
+      { label: "Revisões de provas", href: "/#cursos-revisao", detail: "Cursos avulsos de 1ª e 2ª fases" },
+      { label: "Cursos gratuitos", href: "/cursos-gratis/", detail: "Conheça o método com aulas e materiais" },
+    ],
+  },
 ];
 
 export default function CourseMenu({ mode }: { mode: Mode }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
+
+  function closeMenus() {
+    const menu = menuRef.current;
+    if (!menu) return;
+    menu.open = false;
+    const parentMenu = menu.parentElement?.closest("details");
+    if (mode === "mobile" && parentMenu) parentMenu.open = false;
+  }
 
   useEffect(() => {
     function closeOnOutsidePointer(event: PointerEvent) {
@@ -82,14 +97,14 @@ export default function CourseMenu({ mode }: { mode: Mode }) {
           <div key={group.title} className={styles.group}>
             <p className={styles.groupTitle}>{group.title}</p>
             {group.courses.map((course) => (
-              <Link key={course.label} href={course.href} className={styles.course}>
+              <Link key={course.label} href={course.href} className={styles.course} onClick={closeMenus}>
                 <span className={styles.courseName}>{course.label}</span>
                 <span className={styles.courseDetail}>{course.detail}</span>
               </Link>
             ))}
           </div>
         ))}
-        <Link className={styles.allPlans} href="/#todos-os-cursos">
+        <Link className={styles.allPlans} href="/#todos-os-cursos" onClick={closeMenus}>
           Ver todos os planos <span aria-hidden="true">↗</span>
         </Link>
       </div>
