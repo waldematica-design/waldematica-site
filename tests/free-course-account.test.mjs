@@ -53,7 +53,7 @@ const origin='https://waldematica.com.br';
 const req=(body={},requestOrigin=origin)=>({nextUrl:new URL(origin+'/api/leads/free-course'),headers:new Headers({origin:requestOrigin}),cookies:{get:()=>undefined},json:async()=>body});
 for(const [user,old,granted,connected] of [[null,false,false,false],[null,true,true,false],[account,false,true,true],[account,true,true,true]]){
  currentUser=user;legacy=old;
- const response=await route.GET(req());assert.deepEqual(await response.json(),{accessGranted:granted,accountConnected:connected});assert.equal(response.headers.get('cache-control'),'private, no-store');
+ const response=await route.GET(req());assert.deepEqual(await response.json(),{accessGranted:granted,accountConnected:connected,name:connected?'Pessoa de teste':null});assert.equal(response.headers.get('cache-control'),'private, no-store');
 }
 let calls=[];
 const originalFetch=globalThis.fetch;

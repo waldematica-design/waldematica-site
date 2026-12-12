@@ -347,3 +347,13 @@
 @media (max-width: 374px) {
   .brandText { display: none; }
 }
+
+.accountName {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .logout { display: none; }
+}

@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./site-header.module.css";
+import { useCourseSession } from "../../lib/use-course-session";
 import CourseMenu from "./course-menu";
-import { portal } from "./portal-links";
+import { accountBlogOrigin, portal } from "./portal-links";
 
 type SiteHeaderProps = {
   ctaLabel: string;
@@ -31,20 +34,32 @@ function Navigation({ mode }: { mode: "desktop" | "mobile" }) {
   );
 }
 
-function Actions({ ctaLabel, ctaHref, mobile = false }: SiteHeaderProps & { mobile?: boolean }) {
+function Actions({ ctaLabel, ctaHref, mobile = false, session, retry }: SiteHeaderProps & { mobile?: boolean } & ReturnType<typeof useCourseSession>) {
   const className = mobile ? styles.mobileProductCta : styles.productCta;
+  const loginClass = mobile ? styles.mobileLogin : styles.login;
+  const identified = typeof session === "object" && session.accountConnected;
+  const unavailable = session === "unavailable" || (typeof session === "object" && session.unavailable);
+  const guest = typeof session === "object" && !session.accountConnected && !unavailable;
+  const showCta = ctaHref !== portal.cadastro || guest;
   return (
     <>
-      <a
-        href={portal.entrar}
+      {identified && <>
+        <a href={accountBlogOrigin + "/conta/"} className={loginClass + " " + styles.accountName} title={session.name ?? "Minha conta"}>{session.name || "Minha conta"}</a>
+        <form className={mobile ? undefined : styles.logout} action={accountBlogOrigin + "/auth/signout/"} method="post">
+          <button type="submit" className={loginClass}>Sair</button>
+        </form>
+      </>}
+      {unavailable && <button type="button" className={loginClass} onClick={retry}>Consultar conta</button>}
+      {guest && <a
+        href={ctaHref === "#aulas" ? portal.entrar + "?next=%2Fauth%2Fcursos-gratis%2F" : portal.entrar}
         target="_blank"
         rel="noopener noreferrer"
         className={mobile ? styles.mobileLogin : styles.login}
         aria-label="Entrar na Conta Waldemática"
       >
         Entrar
-      </a>
-      {/^https?:\/\//.test(ctaHref) ? (
+      </a>}
+      {showCta && (/^https?:\/\//.test(ctaHref) ? (
         <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={className}>
           {ctaLabel}
         </a>
@@ -52,7 +67,7 @@ function Actions({ ctaLabel, ctaHref, mobile = false }: SiteHeaderProps & { mobi
         <Link href={ctaHref} className={className}>
           {ctaLabel}
         </Link>
-      )}
+      ))}
     </>
   );
 }
@@ -62,6 +77,7 @@ export default function SiteHeader({
   ctaHref,
   variant = "blue",
 }: SiteHeaderProps) {
+  const account = useCourseSession();
   return (
     <header className={`${styles.header} ${styles[variant]}`}>
       <div className={styles.inner}>
@@ -87,7 +103,7 @@ export default function SiteHeader({
         </nav>
 
         <div className={styles.actions}>
-          <Actions ctaLabel={ctaLabel} ctaHref={ctaHref} />
+          <Actions {...account} ctaLabel={ctaLabel} ctaHref={ctaHref} />
           <details className={styles.mobileMenu}>
             <summary aria-label="Menu principal">
               <span className={styles.menuIcon} aria-hidden="true">
@@ -99,7 +115,7 @@ export default function SiteHeader({
             <nav className={styles.mobilePanel} aria-label="Navegação principal">
               <Navigation mode="mobile" />
               <div className={styles.mobileDivider} />
-              <Actions ctaLabel={ctaLabel} ctaHref={ctaHref} mobile />
+              <Actions {...account} ctaLabel={ctaLabel} ctaHref={ctaHref} mobile />
             </nav>
           </details>
         </div>

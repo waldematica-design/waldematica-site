@@ -4,7 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { confirmedCourseUser, freeCourseSessionConfig, hasSharedCourseCookie } from "./free-course-session";
 
-export async function getConfirmedFreeCourseUser() {
+export async function getConfirmedFreeCourseUser(reportUnavailable = false) {
   const config = freeCourseSessionConfig();
   if (!config) return null;
   const cookieStore = await cookies();
@@ -24,8 +24,10 @@ export async function getConfirmedFreeCourseUser() {
       },
     });
     const { data: { user }, error } = await supabase.auth.getUser();
+    if (reportUnavailable && error && (error.name === "AuthRetryableFetchError" || (error.status ?? 0) >= 500)) throw error;
     return confirmedCourseUser(user, error);
-  } catch {
+  } catch (error) {
+    if (reportUnavailable) throw error;
     return null;
   }
 }

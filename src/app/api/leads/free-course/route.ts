@@ -26,9 +26,15 @@ function json(data: object, status = 200) {
 
 // Aceita a sessão unificada e os cookies antigos ainda não vencidos.
 export async function GET(request: NextRequest) {
-  const user = await getConfirmedFreeCourseUser();
   const legacy = hasValidFreeCourseAccess(request.cookies.get(FREE_COURSE_COOKIE)?.value);
-  return json({ accessGranted: Boolean(user) || legacy, accountConnected: Boolean(user) });
+  try {
+    const user = await getConfirmedFreeCourseUser(true);
+    const display = user?.user_metadata?.display_name;
+    const name = user ? (typeof display === "string" && display.trim()) || user.email?.split("@")[0] || "Minha conta" : null;
+    return json({ accessGranted: Boolean(user) || legacy, accountConnected: Boolean(user), name });
+  } catch {
+    return json({ accessGranted: legacy, accountConnected: false, name: null, unavailable: true });
+  }
 }
 
 // Registra o interesse e os consentimentos opcionais do titular autenticado.

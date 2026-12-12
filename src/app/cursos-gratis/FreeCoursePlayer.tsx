@@ -1,20 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
+import { useCourseSession } from "../../lib/use-course-session";
+import { portal } from "../components/portal-links";
 import gateStyles from "./FreeCourseGate.module.css";
 
 // O catálogo e a plataforma de demonstração continuam inalterados.
 type Props = { modules: { videos: unknown[] }[] };
 const DEMO_URL = "/cursos-gratis/plataforma/";
 const RETURN_PATH = encodeURIComponent("/auth/cursos-gratis/");
-const SIGNUP_URL = `https://blog.waldematica.com.br/criar-conta/?next=${RETURN_PATH}`;
-const LOGIN_URL = `https://blog.waldematica.com.br/entrar/?next=${RETURN_PATH}`;
+const SIGNUP_URL = `${portal.cadastro}?next=${RETURN_PATH}`;
+const LOGIN_URL = `${portal.entrar}?next=${RETURN_PATH}`;
 
 export default function FreeCoursePlayer({ modules }: Props) {
-  const [accessGranted, setAccessGranted] = useState(false);
-  const [accountConnected, setAccountConnected] = useState(false);
-  const [checkingAccess, setCheckingAccess] = useState(true);
+  const { session, retry } = useCourseSession();
   const [whatsapp, setWhatsapp] = useState("");
   const [emailConsent, setEmailConsent] = useState(false);
   const [whatsappConsent, setWhatsappConsent] = useState(false);
@@ -23,21 +23,6 @@ export default function FreeCoursePlayer({ modules }: Props) {
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const videoCount = modules.reduce((count, course) => count + course.videos.length, 0);
-
-  useEffect(() => {
-    let mounted = true;
-    fetch("/api/leads/free-course", { cache: "no-store" })
-      .then(async (response) => response.ok ? await response.json() as { accessGranted?: boolean; accountConnected?: boolean } : null)
-      .then((data) => {
-        if (mounted) {
-          setAccessGranted(data?.accessGranted === true);
-          setAccountConnected(data?.accountConnected === true);
-        }
-      })
-      .catch(() => { if (mounted) { setAccessGranted(false); setAccountConnected(false); } })
-      .finally(() => { if (mounted) setCheckingAccess(false); });
-    return () => { mounted = false; };
-  }, []);
 
   async function saveContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -71,10 +56,14 @@ export default function FreeCoursePlayer({ modules }: Props) {
     }
   }
 
-  if (checkingAccess) {
+  if (session === "loading") {
     return <div className={gateStyles.loadingCard} role="status">Conferindo o acesso às aulas...</div>;
   }
 
+  if (session === "unavailable" || (session.unavailable && !session.accessGranted)) {
+    return <div className={gateStyles.loadingCard}>Não foi possível conferir sua conta. <button type="button" onClick={retry}>Tentar novamente</button></div>;
+  }
+  const { accessGranted, accountConnected } = session;
   if (accessGranted) {
     return (
       <div className={gateStyles.gate}>
@@ -92,7 +81,7 @@ export default function FreeCoursePlayer({ modules }: Props) {
             Abrir plataforma gratuita em outra aba <span>→</span>
           </Link>
           <p className={gateStyles.privacy}>Os recursos premium são apenas demonstrativos e requerem assinatura.</p>
-          {!accountConnected ? (
+          {session.unavailable ? null : !accountConnected ? (
             <p className={gateStyles.privacy}>Seu acesso anterior permanece válido até o vencimento. <a href={SIGNUP_URL}>Crie sua conta Waldemática</a> ou <a href={LOGIN_URL}>entre na conta existente</a> para continuar usando os serviços gratuitos.</p>
           ) : (
             <details>
