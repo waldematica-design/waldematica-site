@@ -1,0 +1,238 @@
+/* Waldemática 2027 — acabamento azul-marinho e branco, restrito à home. */
+.hero.hero {
+  border-bottom-color: #b4d9ff24;
+  background:
+    radial-gradient(ellipse at 40% 86%, #164a7d2b, transparent 58%),
+    radial-gradient(ellipse at 76% 8%, #1b4f8028, transparent 52%),
+    linear-gradient(132deg, #030c1b 5%, #07192f 58%, #041021 100%);
+}
+
+.hero.hero::before {
+  background-image:
+    linear-gradient(132deg, transparent 36%, #9cd9ff09 49%, transparent 57%),
+    radial-gradient(ellipse at 48% 7%, #66b5f017, transparent 45%);
+  background-size: auto;
+  mask-image: none;
+}
+
+.hero .heroPlot {
+  opacity: .85;
+  height: 16%;
+  mask-image: none;
+}
+
+.hero .eyebrow {
+  border-color: #b4dbff50;
+  background: #c6e4ff08;
+  color: #f3f8ff;
+}
+
+.hero .statusDot {
+  background: #e3f5ff;
+  box-shadow: 0 0 10px #7ed7fa99;
+}
+
+.hero.hero h1 span {
+  background-image: linear-gradient(108deg, #f3faff, #b4e8fb 48%, #78c9ee);
+}
+
+.hero .primaryAction {
+  background: linear-gradient(112deg, #ffffff, #e6f3ff 65%, #cde6fc);
+  color: #09192e;
+  box-shadow: 0 10px 30px #87c5f025, inset 0 1px #ffffff;
+}
+
+.hero .secondaryAction {
+  background: #dceeff05;
+  border-color: #d3e6fb6b;
+  color: #f8fbff;
+}
+
+.hero .secondaryAction:hover {
+  background: #dceeff12;
+}
+
+.hero .trustRow b {
+  color: #a6e1fa;
+}
+
+.hero .choicePanel {
+  background: linear-gradient(150deg, #0b1f37f2, #061426f5 72%, #0b1b30f5);
+  border-color: #a6d4fb4a;
+  box-shadow: 0 24px 65px #0005, inset 0 1px #d7eeff24;
+}
+
+.hero .choiceHeading span {
+  color: #c6edff;
+}
+
+.hero .choiceHeading span::after {
+  background: linear-gradient(90deg, #c6edff50, transparent);
+}
+
+/* Seis identidades: uma estrutura comum, acabamento próprio em cada card. */
+.hero .choice {
+  --card-tint: 82 169 255;
+  --card-surface: #104d93;
+  --card-deep: #071d48;
+  border: 1px solid rgb(var(--card-tint) / .76);
+  background:
+    radial-gradient(ellipse at 82% -12%, rgb(var(--card-tint) / .28), transparent 70%),
+    linear-gradient(145deg, var(--card-surface), var(--card-deep) 90%);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 5px 16px #0005,
+    0 0 12px rgb(var(--card-tint) / .10);
+  min-height: 128px;
+  gap: 8px;
+}
+
+/* ENEM: azul elétrico, com uma órbita discreta no canto. */
+.hero .choice:nth-child(1)::before {
+  inset: auto -32% -73% auto;
+  width: 140%;
+  height: 120%;
+  border-radius: 50%;
+  border-top: 1px solid #8adfff9c;
+  background: radial-gradient(ellipse at 74% 0%, #43b4ff70, transparent 58%);
+  box-shadow: 0 -3px 19px #39baff45;
+  mask-image: linear-gradient(90deg, transparent 18%, #000 80%);
+  transform: rotate(-19deg);
+}
+
+/* PROFMAT: verde-petróleo, com geometria inspirada no símbolo triangular. */
+.hero .choice:nth-child(2) {
+  --card-tint: 69 210 191;
+  --card-surface: #0b514e;
+  --card-deep: #082b31;
+}
+.hero .choice:nth-child(2)::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(60deg, transparent 0 23px, #9ef8e31e 24px 25px),
+    repeating-linear-gradient(-60deg, transparent 0 23px, #9ef8e31e 24px 25px);
+  mask-image: linear-gradient(110deg, transparent 40%, #000 100%);
+  transform: none;
+}
+
+/* Enuncia: preto e dourado, sem raios, órbitas ou textura. */
+.hero .choice:nth-child(3) {
+  --card-tint: 240 198 104;
+  --card-surface: #21211f;
+  --card-deep: #090909;
+  background: linear-gradient(145deg, #222220, #101010 55%, #090909);
+  border-color: #d9b45c;
+  box-shadow: inset 0 1px #f4d99928, 0 5px 18px #0007;
+}
+.hero .choice:nth-child(3)::before { content: none; }
+.hero .choice:nth-child(3) .choiceTop > svg:last-child { color: #f5d580; }
+.hero .choice:nth-child(3) .choiceText strong { color: #ffe4a1; }
+.hero .choice:nth-child(3) .choiceText small { color: #dedad0; }
+
+/* Ferramentas: azul aço, com uma malha cartesiana técnica. */
+.hero .choice:nth-child(4) {
+  --card-tint: 111 205 240;
+  --card-surface: #28516b;
+  --card-deep: #102738;
+}
+.hero .choice:nth-child(4)::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background-image: linear-gradient(#a5e7ff24 1px, transparent 1px),
+    linear-gradient(90deg, #a5e7ff24 1px, transparent 1px);
+  background-size: 17px 17px;
+  mask-image: linear-gradient(115deg, transparent 40%, #000 95%);
+  transform: none;
+}
+
+/* Jogos: índigo e violeta, com pontos luminosos no canto. */
+.hero .choice:nth-child(5) {
+  --card-tint: 175 155 255;
+  --card-surface: #42377f;
+  --card-deep: #1c1b43;
+}
+.hero .choice:nth-child(5)::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background-image: radial-gradient(circle, #d5c9ff60 1px, transparent 1.7px);
+  background-size: 9px 9px;
+  mask-image: radial-gradient(ellipse at 99% 86%, #000, transparent 57%);
+  transform: none;
+}
+
+/* Cursos gratuitos: esmeralda escura, com uma faixa de luz suave. */
+.hero .choice:nth-child(6) {
+  --card-tint: 119 220 168;
+  --card-surface: #235e49;
+  --card-deep: #0c3029;
+}
+.hero .choice:nth-child(6)::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(130deg, transparent 50%, #9ff5c80e 51%, #9ff5c82b 76%, transparent 77%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000);
+  transform: none;
+}
+
+.hero .choiceTop {
+  align-items: center;
+  min-height: 48px;
+  color: #f0f8ff;
+}
+
+.hero .choiceTop > svg:last-child {
+  align-self: flex-start;
+  color: #dcefff;
+  filter: none;
+}
+
+.choiceLogo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 3px 8px #020c1c60);
+}
+
+.hero .choiceText small {
+  color: #e1eaf4;
+}
+
+.hero .choiceBottom a {
+  color: #edf5ff;
+}
+
+.hero .choiceBottom svg {
+  color: #d9efff;
+}
+
+.hero .primaryAction:focus-visible,
+.hero .secondaryAction:focus-visible,
+.hero .choice:focus-visible,
+.hero .choiceBottom a:focus-visible {
+  outline-color: #e3f3ff;
+}
+
+@media (hover: hover) {
+  .hero .choice:hover {
+    border-color: rgb(var(--card-tint));
+    box-shadow: inset 0 1px #ffffff38, 0 8px 25px rgb(var(--card-tint) / .24);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero .choice { min-height: 114px; gap: 8px; }
+  .hero .choiceTop { min-height: 40px; }
+  .hero .choiceLogo { width: 40px; height: 40px; }
+}
