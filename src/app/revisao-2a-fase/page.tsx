@@ -5,9 +5,9 @@ import styles from "./revisao-2a-fase.module.css";
 import SiteHeader from "../components/site-header";
 
 export const metadata: Metadata = {
-  title: "Revisão 2ª Fase de Matemática para Vestibulares",
+  title: "Revisão 2ª Fase de Matemática para Fuvest, Unicamp e Unesp",
   description:
-    "Revisão de Matemática para 2ª fase com mais de 200 questões dissertativas, 9 listas, resoluções em vídeo, treino de escrita matemática e acompanhamento humano.",
+    "Prepare-se para a 2ª fase de Fuvest, Unicamp e Unesp com mais de 200 questões dissertativas e 9 listas resolvidas em vídeo. Conheça a revisão incluída no Extensivo.",
   alternates: {
     canonical: "/revisao-2a-fase",
   },
@@ -15,21 +15,20 @@ export const metadata: Metadata = {
     images: [{ url: "/og/revisao-2a-fase", width: 1200, height: 630, alt: "Waldemática — revisao-2a-fase" }],
     type: "website",
     url: "/revisao-2a-fase",
-    title: "Revisão 2ª Fase de Matemática para Vestibulares",
+    title: "Revisão 2ª Fase de Matemática para Fuvest, Unicamp e Unesp",
     description:
-      "Preparação para provas dissertativas com mais de 200 questões, resoluções detalhadas em vídeo, treino de escrita e acompanhamento humano nas primeiras listas.",
+      "Treine a escrita matemática com mais de 200 questões dissertativas e 9 listas. A Revisão da 2ª Fase está incluída no Extensivo Waldemática IA.",
   },
   twitter: {
     images: ["/og/revisao-2a-fase"],
     card: "summary_large_image",
-    title: "Revisão 2ª Fase de Matemática para Vestibulares",
+    title: "Revisão 2ª Fase de Matemática para Fuvest, Unicamp e Unesp",
     description:
-      "Preparação para provas dissertativas com mais de 200 questões, resoluções detalhadas em vídeo, treino de escrita e acompanhamento humano nas primeiras listas.",
+      "Treine a escrita matemática com mais de 200 questões dissertativas e 9 listas. A Revisão da 2ª Fase está incluída no Extensivo Waldemática IA.",
   },
 };
 
-const checkoutUrl =
-  "https://pay.hotmart.com/H39858673J?checkoutMode=10&bid=1787746084971";
+const extensivoUrl = "/extensivo";
 
 const benefits = [
   {
@@ -45,7 +44,7 @@ const benefits = [
   {
     icon: "✦",
     title: "Acompanhamento humano",
-    text: "Nas 5 primeiras listas, você envia suas resoluções para análise no grupo VIP individual.",
+    text: "No curso avulso, as resoluções das 5 primeiras listas são analisadas no grupo VIP individual.",
   },
   {
     icon: "↗",
@@ -55,7 +54,7 @@ const benefits = [
 ];
 
 const idealFor = [
-  "Quem passou para a 2ª fase e precisa desenvolver uma escrita matemática mais clara.",
+  "Quem pretende prestar vestibulares com provas dissertativas e quer desenvolver uma escrita matemática mais clara.",
   "Quem quer aprender o que vale a pena escrever e o que pode ser omitido em uma resolução.",
   "Quem precisa treinar questões dissertativas de vestibulares de alto nível.",
   "Quem quer comparar a própria resolução com uma solução detalhada e bem organizada.",
@@ -99,8 +98,8 @@ const included = [
   "Mais de 200 questões dissertativas.",
   "Resoluções detalhadas em vídeo.",
   "9 listas organizadas em progressão de dificuldade.",
-  "5 primeiras listas com acompanhamento da escrita.",
-  "Grupo VIP individual com Professor Wal, Monitor Ryan e aluno.",
+  "5 primeiras listas com acompanhamento da escrita no curso avulso.",
+  "Grupo VIP individual com Professor Wal, Monitor Ryan e aluno, exclusivo do curso avulso.",
   "Questões de Fuvest, Unicamp, Unesp, Unifesp, PUC e outros vestibulares.",
 ];
 
@@ -119,14 +118,29 @@ const testimonials = [
 
 const faqs = [
   {
-    question: "Quantas questões existem na Revisão 2ª Fase?",
+    question: "A Revisão 2ª Fase está à venda agora?",
     answer:
-      "São mais de 200 questões dissertativas, todas acompanhadas por resoluções detalhadas em vídeo.",
+      "As vendas do curso avulso estão pausadas. Você pode estudar as questões dissertativas pela Revisão da 2ª Fase incluída no Extensivo Waldemática IA.",
   },
   {
-    question: "Como funciona a correção das primeiras listas?",
+    question: "Quero começar agora. Qual é a alternativa?",
     answer:
-      "Nas 5 primeiras listas, o aluno imprime o material, resolve as questões e envia fotos das respostas no grupo VIP individual formado por Professor Wal, Monitor Ryan e aluno. O objetivo é analisar e lapidar a escrita matemática.",
+      "O Extensivo Waldemática IA inclui a Revisão da 2ª Fase, junto com a preparação completa de Matemática, revisões da 1ª fase, simulados e Tutor IA.",
+  },
+  {
+    question: "Qual é a diferença entre a Revisão avulsa e a incluída no Extensivo?",
+    answer:
+      "A Revisão avulsa é focada nas provas dissertativas e inclui acompanhamento humano da escrita nas 5 primeiras listas. No Extensivo, a revisão integra a preparação completa na plataforma Waldemática IA, sem os serviços adicionais exclusivos do curso avulso.",
+  },
+  {
+    question: "Quantas questões existem na Revisão 2ª Fase?",
+    answer:
+      "São mais de 200 questões dissertativas, organizadas em 9 listas e acompanhadas por resoluções detalhadas em vídeo.",
+  },
+  {
+    question: "Como funciona a correção das primeiras listas no curso avulso?",
+    answer:
+      "Nas 5 primeiras listas do curso avulso, o aluno imprime o material, resolve as questões e envia fotos das respostas no grupo VIP individual. Professor Wal e Monitor Ryan analisam clareza, organização e objetividade da escrita.",
   },
   {
     question: "Qual é a melhor forma de usar as resoluções em vídeo?",
@@ -138,21 +152,6 @@ const faqs = [
     answer:
       "Identifique o conteúdo que está faltando, retome suas anotações e estude os fundamentos necessários antes de resolver novamente a questão e conferir a resolução em vídeo.",
   },
-  {
-    question: "Onde encontro as aulas e listas após a compra?",
-    answer:
-      "Este é um curso avulso comercializado pela Hotmart. A plataforma de acesso às aulas e aos materiais é a Hotmart.",
-  },
-  {
-    question: "Quando o acesso é liberado?",
-    answer:
-      "O acesso é disponibilizado pela Hotmart após a aprovação do pagamento. O prazo pode variar conforme o meio de pagamento.",
-  },
-  {
-    question: "Existe garantia?",
-    answer:
-      "Sim. Você tem 7 dias corridos para solicitar o reembolso.",
-  },
 ];
 
 export default function RevisaoSegundaFasePage() {
@@ -160,8 +159,8 @@ export default function RevisaoSegundaFasePage() {
     <main className={styles.page}>
       <SiteHeader
         variant="wine"
-        ctaLabel="Quero a Revisão"
-        ctaHref={checkoutUrl}
+        ctaLabel="Conhecer o Extensivo"
+        ctaHref={extensivoUrl}
       />
 
       {/* HERO */}
@@ -180,20 +179,16 @@ export default function RevisaoSegundaFasePage() {
             </h1>
 
             <p className={styles.heroLead}>
-              Mais de 200 questões dissertativas com resoluções detalhadas em
-              vídeo, treino progressivo de escrita matemática e acompanhamento
-              humano nas primeiras listas.
+              Mais de 200 questões dissertativas com resoluções detalhadas em vídeo e treino progressivo de escrita matemática. A venda do curso avulso está pausada, mas você já pode estudar a Revisão da 2ª Fase pelo Extensivo Waldemática IA.
             </p>
 
             <div className={styles.heroActions}>
-              <a
-                href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={extensivoUrl}
                 className={styles.primaryButton}
               >
-                Quero começar agora <span>→</span>
-              </a>
+                Conhecer o Extensivo <span>→</span>
+              </Link>
 
               <a href="#como-funciona" className={styles.secondaryButton}>
                 Ver como funciona
@@ -202,18 +197,18 @@ export default function RevisaoSegundaFasePage() {
 
             <div className={styles.heroChecks}>
               <span>✓ Mais de 200 questões</span>
-              <span>✓ Correção da escrita</span>
-              <span>✓ 7 dias de garantia</span>
+              <span>✓ 9 listas em progressão</span>
+              <span>✓ Unesp, Unicamp e Fuvest</span>
             </div>
           </div>
 
           <div className={styles.reviewOfferPanel} aria-label="O que está incluído na Revisão da 2ª Fase">
             <div className={styles.reviewOfferTop}>
-              <span className={styles.reviewOfferKicker}>CURSO AVULSO • HOTMART</span>
+              <span className={styles.reviewOfferKicker}>METODOLOGIA DA REVISÃO</span>
               <span className={styles.reviewOfferTag}>PROVAS DISSERTATIVAS</span>
             </div>
             <h2 className={styles.reviewOfferTitle}>Tudo o que a Revisão da 2ª Fase inclui</h2>
-            <p className={styles.reviewOfferLead}>Treino de escrita, resolução comentada e acompanhamento para apresentar soluções com clareza.</p>
+            <p className={styles.reviewOfferLead}>Treino de escrita e resolução comentada para apresentar soluções com clareza.</p>
             <div className={styles.reviewOfferGroup}>
               <h3>Questões e método</h3>
               <ul>
@@ -223,7 +218,7 @@ export default function RevisaoSegundaFasePage() {
               </ul>
             </div>
             <div className={styles.reviewOfferGroup}>
-              <h3>Acompanhamento nas primeiras listas</h3>
+              <h3>Acompanhamento exclusivo do curso avulso</h3>
               <ul>
                 <li>Envio de fotos das resoluções das listas 1 a 5</li>
                 <li>Análise da escrita pelo Professor Wal e Monitor Ryan</li>
@@ -231,16 +226,11 @@ export default function RevisaoSegundaFasePage() {
               </ul>
             </div>
             <div className={styles.reviewOfferBottom}>
-              <div className={styles.reviewOfferPrice}>
-                <small>12× de</small>
-                <strong>R$ 29,89*</strong>
-                <span>ou R$ 289 à vista</span>
-              </div>
-              <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className={styles.reviewOfferAction}>
-                Quero minha revisão <span aria-hidden="true">↗</span>
-              </a>
+              <Link href={extensivoUrl} className={styles.reviewOfferAction}>
+                Conhecer o Extensivo <span aria-hidden="true">→</span>
+              </Link>
             </div>
-            <p className={styles.reviewOfferDisclaimer}>*Condição exibida na oferta atual. Confira o parcelamento e o valor final na Hotmart. O acesso às aulas é pela Hotmart.</p>
+            <p className={styles.reviewOfferDisclaimer}>A revisão integra o Extensivo na plataforma Waldemática IA. O grupo VIP e a análise individual das resoluções são exclusivos do curso avulso, cuja venda está pausada.</p>
           </div>
         </div>
       </section>
@@ -277,70 +267,48 @@ export default function RevisaoSegundaFasePage() {
               <div
                 className={`${styles.offerMiniCard} ${styles.offerMiniCardTwo}`}
               >
-                <span>ACOMPANHAMENTO</span>
+                <span>CURSO AVULSO</span>
                 <strong>Wal + Ryan + aluno</strong>
               </div>
             </div>
 
             <div className={styles.offerContent}>
               <span className={styles.offerLabel}>
-                REVISÃO 2ª FASE — PROVAS DISSERTATIVAS
+                EXTENSIVO WALDEMÁTICA IA
               </span>
 
               <h2>
-                Entre na reta final com treino de resolução, escrita e correção.
+                Comece a preparação para a 2ª fase pelo Extensivo.
               </h2>
 
               <p className={styles.offerDescription}>
-                Uma preparação voltada para quem precisa aprender a apresentar a
-                solução, justificar etapas e amadurecer a escrita matemática nas
-                provas dissertativas.
+                O Extensivo inclui a Revisão da 2ª Fase dentro da preparação completa de Matemática. Desenvolva a escrita matemática ao longo dos estudos, sem depender da proximidade das provas.
               </p>
-
-              <div className={styles.offerPriceBlock}>
-                <span className={styles.offerPriceIntro}>12x de</span>
-                <strong>R$ 29,89*</strong>
-                <span className={styles.offerCash}>ou R$ 289 à vista</span>
-              </div>
 
               <div className={styles.offerAdvantages}>
                 <span>
-                  <i>✓</i> Mais de 200 questões dissertativas
+                  <i>✓</i> Revisão da 2ª Fase incluída
                 </span>
                 <span>
                   <i>✓</i> Resoluções detalhadas em vídeo
                 </span>
                 <span>
-                  <i>✓</i> 9 listas em progressão de dificuldade
+                  <i>✓</i> Trilha completa de Matemática
                 </span>
                 <span>
-                  <i>✓</i> Treino progressivo de escrita matemática
+                  <i>✓</i> Revisões para provas objetivas
                 </span>
                 <span>
-                  <i>✓</i> Grupo VIP individual
+                  <i>✓</i> Simulados
                 </span>
                 <span>
-                  <i>✓</i> Análise das 5 primeiras listas
+                  <i>✓</i> Tutor IA
                 </span>
               </div>
 
-              <div className={styles.offerTrust}>
-                <span>✓ 7 dias de garantia</span>
-                <span>✓ Acesso pela Hotmart após a aprovação do pagamento</span>
-              </div>
-
-              <a
-                href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.offerButton}
-              >
-                Quero começar minha revisão <span>→</span>
-              </a>
-
-              <p className={styles.offerFootnote}>
-                Pagamento processado com segurança pela Hotmart.
-              </p>
+              <Link href={extensivoUrl} className={styles.offerButton}>
+                Conhecer o Extensivo <span>→</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -433,14 +401,14 @@ export default function RevisaoSegundaFasePage() {
             <div className={styles.vipIcon}>✎</div>
 
             <div>
-              <span className={styles.strategyLabel}>5 PRIMEIRAS LISTAS</span>
+              <span className={styles.strategyLabel}>CURSO AVULSO — 5 PRIMEIRAS LISTAS</span>
 
               <h2>
                 Sua escrita é analisada e lapidada no grupo VIP individual.
               </h2>
 
               <p>
-                Você imprime as listas, resolve à mão e envia fotos das
+                No curso avulso, você imprime as listas, resolve à mão e envia fotos das
                 respostas. Professor Wal e Monitor Ryan comentam sua escrita,
                 organização e objetividade para você evoluir antes das listas
                 mais difíceis.
@@ -470,7 +438,7 @@ export default function RevisaoSegundaFasePage() {
               <p className={styles.sectionText}>
                 Elas começam com questões mais acessíveis — ainda em bom nível —
                 para que o foco inicial esteja na qualidade da resolução e da
-                comunicação matemática.
+                comunicação matemática. O acompanhamento individual descrito abaixo é exclusivo do curso avulso.
               </p>
 
               <div className={styles.audienceList}>
@@ -535,7 +503,7 @@ export default function RevisaoSegundaFasePage() {
       <section className={styles.includedSection}>
         <div className={styles.container}>
           <div className={styles.centerHeading}>
-            <span className={styles.eyebrow}>O QUE VOCÊ RECEBE</span>
+            <span className={styles.eyebrow}>ESTRUTURA DO CURSO AVULSO</span>
 
             <h2>
               Uma preparação completa para{" "}
@@ -670,47 +638,44 @@ export default function RevisaoSegundaFasePage() {
           <div className={styles.purchaseCard}>
             <div className={styles.purchaseTop}>
               <div>
-                <span className={styles.eyebrow}>COMECE SUA PREPARAÇÃO</span>
+                <span className={styles.eyebrow}>EXTENSIVO WALDEMÁTICA IA</span>
 
                 <h2>
-                  Entre na Revisão 2ª Fase e comece a lapidar sua escrita.
+                  Desenvolva sua preparação desde o início com o Extensivo.
                 </h2>
 
                 <p>
-                  Mais de 200 questões, 9 listas, resoluções detalhadas e
-                  acompanhamento humano nas primeiras etapas.
+                  Estude toda a Matemática e pratique questões dissertativas com a revisão incluída na plataforma Waldemática IA.
                 </p>
               </div>
 
-              <a
-                href={checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={extensivoUrl}
                 className={styles.purchaseButton}
               >
-                Quero a Revisão <span>→</span>
-              </a>
+                Conhecer o Extensivo <span>→</span>
+              </Link>
             </div>
 
             <div className={styles.purchaseFacts}>
               <div>
-                <strong>7 dias</strong>
-                <span>para solicitar reembolso</span>
+                <strong>12 meses</strong>
+                <span>de acesso ao Extensivo</span>
               </div>
 
               <div>
-                <strong>Hotmart</strong>
-                <span>acesso após aprovação da compra</span>
+                <strong>Revisão 2ª Fase</strong>
+                <span>incluída na preparação</span>
               </div>
 
               <div>
-                <strong>Pagamento seguro</strong>
-                <span>checkout da Hotmart</span>
+                <strong>Trilha completa</strong>
+                <span>de Matemática</span>
               </div>
 
               <div>
-                <strong>Suporte humano</strong>
-                <span>nas 5 primeiras listas</span>
+                <strong>Tutor IA</strong>
+                <span>apoio durante os estudos</span>
               </div>
             </div>
           </div>
@@ -759,17 +724,12 @@ export default function RevisaoSegundaFasePage() {
           </h2>
 
           <p>
-            Prepare-se para transformar seu raciocínio em uma resolução que a banca consegue acompanhar.
+            A preparação para provas dissertativas começa muito antes da prova. Conheça o Extensivo Waldemática IA e estude com a Revisão da 2ª Fase incluída.
           </p>
 
-          <a
-            href={checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.finalButton}
-          >
-            Começar agora <span>→</span>
-          </a>
+          <Link href={extensivoUrl} className={styles.finalButton}>
+            Conhecer o Extensivo <span>→</span>
+          </Link>
 
           <Link href="/" className={styles.backHome}>
             ← Voltar para a página inicial
