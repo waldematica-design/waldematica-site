@@ -6,6 +6,7 @@ import PageMotion from "./components/page-motion";
 import SiteHeader from "./components/site-header";
 import { portal } from "./components/portal-links";
 import CommercialHero from "./components/commercial-hero";
+import ViradaBanner from "./components/virada-banner";
 import CommercialCatalog from "./components/commercial-catalog";
 import PlatformTour from "./components/platform-tour";
 import commercialStyles from "./components/commercial-v1.module.css";
@@ -115,6 +116,7 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-[#020817] text-white">
       <PageMotion />
       <SiteHeader ctaLabel="Criar conta grátis" ctaHref={portal.cadastro} />
+      <ViradaBanner />
 
       {/* WALDEMÁTICA 2027 */}
       <CommercialHero />

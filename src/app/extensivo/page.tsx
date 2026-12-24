@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./extensivo.module.css";
 import SiteHeader from "../components/site-header";
 import PlanOfferPanel from "../components/plan-offer-panel";
+import ViradaBanner from "../components/virada-banner";
 
 export const metadata: Metadata = {
   title: "Curso Extensivo de Matemática para ENEM e Vestibulares",
@@ -277,6 +278,7 @@ export default function ExtensivoPage() {
         ctaLabel="Quero o Extensivo"
         ctaHref={checkoutUrl}
       />
+      <ViradaBanner />
 
       {/* HERO */}
       <section className={styles.hero}>

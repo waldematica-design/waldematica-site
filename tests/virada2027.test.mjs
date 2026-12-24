@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const ts = require("typescript");
+const source = readFileSync(new URL("../src/app/extensivo-2027/campaign.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+const mod = { exports: {} };
+new Function("module", "exports", compiled.outputText)(mod, mod.exports);
+const { CAMPAIGN, discountCents, saleCents, remainingTime, isCampaignActive } = mod.exports;
+
+assert.equal(CAMPAIGN.coupon, "VIRADA2027");
+assert.equal(discountCents, 9180);
+assert.equal(saleCents, 36720);
+assert.equal(CAMPAIGN.endsAt, Date.parse("2027-01-01T03:00:00Z"));
+assert.equal(isCampaignActive(CAMPAIGN.endsAt - 1), true);
+assert.equal(isCampaignActive(CAMPAIGN.endsAt), false);
+assert.equal(isCampaignActive(CAMPAIGN.endsAt + 1), false);
+assert.deepEqual(remainingTime(CAMPAIGN.endsAt - 90061000), [1, 1, 1, 1]);
+assert.deepEqual(remainingTime(CAMPAIGN.endsAt - 1), [0, 0, 0, 1]);
+assert.deepEqual(remainingTime(CAMPAIGN.endsAt + 1), [0, 0, 0, 0]);
+assert.equal(CAMPAIGN.checkout, "https://ia.waldematica.com.br/checkout/extensivo");
+console.log("Virada 2027: preço, cupom, prazo e contagem regressiva validados.");

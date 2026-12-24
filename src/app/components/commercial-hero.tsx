@@ -3,6 +3,7 @@ import Link from "next/link";
 import { portal } from "./portal-links";
 import styles from "./commercial-v1.module.css";
 import premium from "./commercial-hero-premium.module.css";
+import ViradaBanner from "./virada-banner";
 
 const choices = [
   {
@@ -85,6 +86,7 @@ export default function CommercialHero() {
               Comece gratuitamente
             </Link>
           </div>
+          <ViradaBanner variant="inline" />
           <div className={`${styles.trustRow} ${premium.trustRow}`}>
             <span><b aria-hidden="true">✓</b> Professor desde 2001</span>
             <span><b aria-hidden="true">✓</b> Listas personalizadas</span>
